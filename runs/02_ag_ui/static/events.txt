@@ -1,0 +1,24 @@
+RUN_STARTED
+TEXT_MESSAGE_START
+TEXT_MESSAGE_CONTENT x2: Pulling the numbers.
+TEXT_MESSAGE_END
+TOOL_CALL_START      show_metric
+TOOL_CALL_ARGS       x2: {"title":"Cups sold","value":"128","delta":"+12%"}
+TOOL_CALL_END
+TOOL_CALL_RESULT     ok
+TOOL_CALL_START      show_chart
+TOOL_CALL_ARGS       x2: {"kind":"pie","labels":["Mon","Tue","Wed"],"values":[20,35,28]}
+TOOL_CALL_END
+TOOL_CALL_RESULT     Error: elements.x.props.kind: 'pie' is not one of ['bar', 'line']
+TOOL_CALL_START      show_chart
+TOOL_CALL_ARGS       x3: {"kind":"bar","title":"Cups per day","labels":["Mon","Tue","Wed","T...
+TOOL_CALL_END
+TOOL_CALL_RESULT     ok
+TOOL_CALL_START      show_table
+TOOL_CALL_ARGS       x2: {"columns":["Flavour","Cups"],"rows":[["Classic",70],["Pink",38],["...
+TOOL_CALL_END
+TOOL_CALL_RESULT     ok
+TEXT_MESSAGE_START
+TEXT_MESSAGE_CONTENT x4: Sales are up 12% this week, and Classic leads.
+TEXT_MESSAGE_END
+RUN_FINISHED

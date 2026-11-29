@@ -1,0 +1,48 @@
+== run 1: catalog elements and one generated region arrive as state
+RUN_STARTED
+STATE_SNAPSHOT       empty
+TOOL_CALL_START      render_ui
+TOOL_CALL_ARGS       x38: {"spec":{"root":"main","elements":{"main":{"type":"Stack","props":{...
+TOOL_CALL_END
+STATE_DELTA          add /orders
+STATE_DELTA          add /ui
+STATE_DELTA          add /ui/elements/main
+STATE_DELTA          add /ui/elements/title
+STATE_DELTA          add /ui/elements/picked
+STATE_DELTA          add /ui/elements/explorer
+STATE_DELTA          add /ui/elements/hint
+TOOL_CALL_RESULT     ok: 5 elements
+TEXT_MESSAGE_START
+TEXT_MESSAGE_CONTENT x2: Pick a price to continue.
+TEXT_MESSAGE_END
+RUN_FINISHED
+
+== run 2: price_pick from the frame; an early record_order is refused; the page's tool is called
+RUN_STARTED
+STATE_SNAPSHOT       keys: orders, ui
+TOOL_CALL_START      record_order
+TOOL_CALL_ARGS       x2: {"item":"lemonade stand order","price":3}
+TOOL_CALL_END
+TOOL_CALL_RESULT     Error: record_order needs the user's confirmation first; call confirm_
+TOOL_CALL_START      update_element
+TOOL_CALL_ARGS       x2: {"id":"picked","props":{"title":"Selected price","value":"$3"}}
+TOOL_CALL_END
+STATE_DELTA          replace /ui/elements/picked/props
+TOOL_CALL_RESULT     ok
+TOOL_CALL_START      confirm_order
+TOOL_CALL_ARGS       x2: {"item":"lemonade stand order","price":3}
+TOOL_CALL_END
+RUN_FINISHED
+
+== run 3: the user's answer goes back as a tool message; now record_order runs
+RUN_STARTED
+STATE_SNAPSHOT       keys: orders, ui
+TOOL_CALL_START      record_order
+TOOL_CALL_ARGS       x2: {"item":"lemonade stand order","price":3}
+TOOL_CALL_END
+STATE_DELTA          add /orders/-
+TOOL_CALL_RESULT     ok: order recorded
+TEXT_MESSAGE_START
+TEXT_MESSAGE_CONTENT x2: Order recorded.
+TEXT_MESSAGE_END
+RUN_FINISHED

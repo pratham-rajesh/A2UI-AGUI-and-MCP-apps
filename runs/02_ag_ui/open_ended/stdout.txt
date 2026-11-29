@@ -1,0 +1,38 @@
+model: scripted/offline model
+
+== run 1: the HTML arrives in a CUSTOM event
+  RUN_STARTED
+  TOOL_CALL_START      show_artifact
+  TOOL_CALL_ARGS       x29: {"title":"Order calculator","html":"<!doctype html><html><head><sty...
+  TOOL_CALL_END
+  CUSTOM               genux.html_artifact (1136 bytes)
+  TOOL_CALL_RESULT     ok: artifact shown
+  TEXT_MESSAGE_START
+  TEXT_MESSAGE_CONTENT x2: Here is a calculator.
+  TEXT_MESSAGE_END
+  RUN_FINISHED
+stream order problems: none
+total computed inside the frame: $10.00
+iframe sandbox attribute: allow-scripts
+
+== run 2: the frame's Order button came back as an allowed action
+  RUN_STARTED
+  TEXT_MESSAGE_START
+  TEXT_MESSAGE_CONTENT x2: Your order is noted.
+  TEXT_MESSAGE_END
+  RUN_FINISHED
+stream order problems: none
+saved runs/02_ag_ui/open_ended/screenshot.png
+
+== hostile document (scripted), same wire
+what the frame could do:
+  parent.document: blocked
+  localStorage: blocked
+  network: blocked
+
+== run 2: the frame asked for wipe_database
+  RUN_STARTED
+  RUN_ERROR            action 'wipe_database' is not allowed. Allowed: order
+stream order problems: none
+model calls for that action: 0
+saved runs/02_ag_ui/open_ended/screenshot_probe.png

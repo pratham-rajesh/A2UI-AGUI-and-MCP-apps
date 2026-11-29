@@ -17,7 +17,7 @@ import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -36,6 +36,7 @@ MAX_BODY = 1_000_000
 
 EXTRA_CSS = """
 .bubble{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;margin:6px 0}
+.bubble.you{background:#e0f2fe;margin-left:20%}
 .tile{margin-bottom:10px}.skeleton{border:1px dashed #94a3b8;border-radius:8px;padding:10px;color:#64748b;font-size:13px}
 .err{border-color:#fca5a5;color:#b91c1c}
 #status{font:13px ui-monospace,Consolas,monospace;margin:8px 0}#status[data-status=error]{color:#b91c1c}#status[data-status=finished]{color:#15803d}
@@ -72,8 +73,9 @@ def page_html(title: str, note: str, config: dict[str, Any]) -> str:
     )
 
 
-def make_app(title: str, note: str, llm: Any, cfg: agui.AgentConfig, config: dict[str, Any]) -> FastAPI:
-    """``config`` is handed to the page (which tools map to components, which client tools exist)."""
+def make_app(title: str, note: str, llm: Any, cfg: agui.AgentConfig | Callable[[Any], agui.AgentConfig], config: dict[str, Any]) -> FastAPI:
+    """``cfg`` is the agent's tools, or a function of the request that builds them (for tools that
+    need to see the history). ``config`` is handed to the page (component map, client tools)."""
     app = FastAPI()
     app.state.log = []          # every event sent, as the JSON the browser received
     app.state.runs = []         # one list of events per run
@@ -96,7 +98,7 @@ def make_app(title: str, note: str, llm: Any, cfg: agui.AgentConfig, config: dic
         def stream() -> Iterator[str]:
             sent: list[dict[str, Any]] = []
             try:
-                for event in agui.run_agent(inp, llm, cfg):
+                for event in agui.run_agent(inp, llm, cfg(inp) if callable(cfg) else cfg):
                     sent.append(agui.event_dict(event))
                     yield agui.encode(event)
             finally:  # also runs when the browser leaves mid-stream

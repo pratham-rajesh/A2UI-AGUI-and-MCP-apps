@@ -145,7 +145,7 @@
   }
   function renderElement(spec, id, seen, depth) {
     const el = spec && spec.elements && has(spec.elements, id) ? spec.elements[id] : null;
-    if (!el) return h('div', { class: 'skeleton' }, 'loading ' + id + ' ...'); // not streamed yet
+    if (!el) return h('div', { class: 'skeleton', 'data-id': id }, 'loading ' + id + ' ...'); // not streamed yet
     if (seen.has(id) || depth > 8) return h('div', { class: 'caption' }, 'element ' + id + ' skipped (cycle or too deep)');
     try {
       return renderBody(spec, id, el, new Set(seen).add(id), depth);
@@ -157,7 +157,7 @@
     const p = el.props && typeof el.props === 'object' ? el.props : {};
     switch (el.type) {
       case 'Stack': return h('div', { class: 'stack', 'data-id': id }, (Array.isArray(el.children) ? el.children : []).map((k) => renderElement(spec, k, next, depth + 1)));
-      case 'Text': return p.variant === 'heading' ? h('h2', { class: 'heading' }, p.text) : h('div', { class: p.variant === 'caption' ? 'caption' : 'body' }, p.text);
+      case 'Text': return p.variant === 'heading' ? h('h2', { class: 'heading', 'data-id': id }, p.text) : h('div', { class: p.variant === 'caption' ? 'caption' : 'body', 'data-id': id }, p.text);
       case 'MetricCard': return h('div', { class: 'card metric', 'data-id': id }, h('div', { class: 'title' }, p.title), h('div', { class: 'value' }, p.value), p.delta ? h('div', { class: 'delta' + (String(p.delta).trim().startsWith('-') ? ' neg' : '') }, p.delta) : null);
       case 'Chart': return h('div', { class: 'card', 'data-id': id }, p.title ? h('div', { class: 'caption' }, p.title) : null, chart(p));
       case 'Table': return h('div', { class: 'card', 'data-id': id }, h('table', {}, h('thead', {}, h('tr', {}, (p.columns || []).map((c) => h('th', {}, c)))), h('tbody', {}, (p.rows || []).map((r) => h('tr', {}, (Array.isArray(r) ? r : []).map((c) => h('td', {}, c)))))));
@@ -177,10 +177,12 @@
   // ---------------------------------------------------------------- the client
   const client = {
     threadId: 'thread-' + Math.random().toString(36).slice(2, 8),
-    messages: [], state: {}, runCount: 0, busy: false, calls: {}, lastRendered: null,
+    messages: [], state: {}, runCount: 0, busy: false, calls: {}, drawn: null,
 
     async run(action) {
-      if (this.busy) return;
+      // A generated frame can act while a run is still streaming. Keep one action, so it is neither
+      // lost nor able to pile up runs.
+      if (this.busy) { if (action && !this.queued) this.queued = action; return; }
       this.busy = true;
       const before = { messages: clone(this.messages), state: clone(this.state) };
       const input = { threadId: this.threadId, runId: 'run-' + (++this.runCount), state: this.state, messages: this.messages, tools: cfg.clientTools || [], context: [], forwardedProps: action ? { uiAction: action } : {} };
@@ -203,6 +205,9 @@
       if (failure) { this.messages = before.messages; this.state = before.state; this.setStatus('error: ' + failure); }
       else { this.setStatus('finished'); this.askClientTools(); }
       this.busy = false;
+      const next = this.queued;
+      this.queued = null;
+      if (next) await this.run(next);
     },
 
     apply(e) {
@@ -257,10 +262,21 @@
       if (!v || typeof v.html !== 'string') return; // the server shapes this; the page still checks
       $('stage').replaceChildren(h('div', { class: 'card' }, h('span', { class: 'badge' }, 'generated, sandboxed'), sandboxFrame(v.html, v.title)));
     },
+    // Replace only the elements that changed. Redrawing everything would reload a sandboxed frame
+    // (and lose whatever the user did inside it) every time some other element changed.
+    drawUi(ui) {
+      const prev = this.drawn;
+      this.drawn = clone(ui);
+      if (prev && prev.root === ui.root && Object.keys(prev.elements).every((id) => has(ui.elements, id))) {
+        const changed = Object.keys(ui.elements).filter((id) => !has(prev.elements, id) || JSON.stringify(prev.elements[id]) !== JSON.stringify(ui.elements[id]));
+        const find = (id) => $('stage').querySelector('[data-id="' + CSS.escape(id) + '"]');
+        if (changed.every(find)) { for (const id of changed) find(id).replaceWith(renderElement(ui, id, new Set(), 1)); return; }
+      }
+      $('stage').replaceChildren(renderSpec(ui));
+    },
     renderState() {
       const ui = this.state && this.state.ui;
-      const key = JSON.stringify(ui || null);
-      if (ui && ui.root && key !== this.lastRendered) { this.lastRendered = key; $('stage').replaceChildren(renderSpec(ui)); }
+      if (ui && ui.root && ui.elements) this.drawUi(ui);
       const orders = Array.isArray(this.state.orders) ? this.state.orders : [];
       $('orders').replaceChildren(...orders.map((o) => h('li', {}, String(o.item) + ' — $' + String(o.price))));
     },
@@ -283,7 +299,12 @@
     },
 
     // ---- things the user can do
-    sendText(text) { this.messages.push({ id: 'u' + (this.messages.length + 1), role: 'user', content: text }); return this.run(); },
+    sendText(text) {
+      if (this.busy) return Promise.resolve();
+      this.messages.push({ id: 'u' + (this.messages.length + 1), role: 'user', content: text });
+      $('chat').append(h('div', { class: 'bubble you' }, text));
+      return this.run();
+    },
     sendAction(name, payload) { return this.run({ name, payload: payload || {} }); },
     sendToolResult(callId, content) { this.messages.push({ id: 'tool-' + callId, role: 'tool', toolCallId: callId, content }); return this.run(); },
 

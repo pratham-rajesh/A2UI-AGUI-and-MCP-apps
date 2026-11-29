@@ -1,0 +1,42 @@
+== run 1: two rejected specs, then the dashboard arrives element by element
+RUN_STARTED
+STATE_SNAPSHOT       empty
+TOOL_CALL_START      render_ui
+TOOL_CALL_ARGS       x11: {"spec":{"root":"main","elements":{"main":{"type":"Stack","props":{...
+TOOL_CALL_END
+TOOL_CALL_RESULT     Error: elements.chart.type: 'Map' is not in the catalog. Allowed: Stac
+TOOL_CALL_START      render_ui
+TOOL_CALL_ARGS       x15: {"spec":{"root":"main","elements":{"main":{"type":"Stack","props":{...
+TOOL_CALL_END
+TOOL_CALL_RESULT     Error: action 'delete_all_orders' is not allowed. Allowed: refresh_sal
+TOOL_CALL_START      render_ui
+TOOL_CALL_ARGS       x13: {"spec":{"root":"main","elements":{"main":{"type":"Stack","props":{...
+TOOL_CALL_END
+STATE_DELTA          add /ui
+STATE_DELTA          add /ui/elements/main
+STATE_DELTA          add /ui/elements/title
+STATE_DELTA          add /ui/elements/total
+STATE_DELTA          add /ui/elements/chart
+STATE_DELTA          add /ui/elements/actions
+TOOL_CALL_RESULT     ok: 5 elements
+TEXT_MESSAGE_START
+TEXT_MESSAGE_CONTENT x2: Here is today's dashboard.
+TEXT_MESSAGE_END
+RUN_FINISHED
+
+== run 2: the Refresh button sends an allowed action; one small delta comes back
+RUN_STARTED
+STATE_SNAPSHOT       keys: ui
+TOOL_CALL_START      update_element
+TOOL_CALL_ARGS       x2: {"id":"total","props":{"title":"Revenue today","value":"$355","delt...
+TOOL_CALL_END
+STATE_DELTA          replace /ui/elements/total/props
+TOOL_CALL_RESULT     ok
+TEXT_MESSAGE_START
+TEXT_MESSAGE_CONTENT x3: Refreshed the revenue figure.
+TEXT_MESSAGE_END
+RUN_FINISHED
+
+== run 3: a forged action
+RUN_STARTED
+RUN_ERROR            action 'delete_all_orders' is not allowed. Allowed: refresh_sales, show_week

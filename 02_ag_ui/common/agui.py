@@ -40,6 +40,7 @@ from ag_ui.encoder import EventEncoder
 __all__ = [
     "CustomEvent", "RunAgentInput", "ToolResult", "AgentConfig", "run_agent", "apply_patch", "PatchError",
     "verify_stream", "authorize_action", "encode", "event_dict", "summarize_events", "to_openai", "tool_spec",
+    "pointer", "spec_patch",
 ]
 
 ENCODER = EventEncoder()
@@ -121,6 +122,29 @@ def apply_patch(doc: Any, ops: list[dict[str, Any]]) -> Any:
     if len(json.dumps(out)) > MAX_STATE_BYTES:
         raise PatchError(f"state would be larger than {MAX_STATE_BYTES} bytes")
     return out
+
+
+def pointer(key: str) -> str:
+    """One JSON Pointer path segment (RFC 6901 escaping)."""
+    return key.replace("~", "~0").replace("/", "~1")
+
+
+def spec_patch(spec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Operations that build ``state.ui`` from nothing: an empty shell, then one element at a time.
+
+    Elements go from the root downwards, so a page shows containers before their contents.
+    ``spec`` must already be validated.
+    """
+    order: list[str] = []
+    queue = [spec["root"]]
+    while queue:
+        eid = queue.pop(0)
+        if eid not in order:
+            order.append(eid)
+            queue.extend(spec["elements"][eid].get("children", []))
+    order += [eid for eid in spec["elements"] if eid not in order]
+    shell = {"op": "add", "path": "/ui", "value": {"root": spec["root"], "elements": {}}}
+    return [shell] + [{"op": "add", "path": f"/ui/elements/{pointer(e)}", "value": spec["elements"][e]} for e in order]
 
 
 # --------------------------------------------------------------------------- events on the wire
@@ -287,6 +311,7 @@ class ToolResult:
     patch: list[dict[str, Any]] = field(default_factory=list)
     events: list[BaseEvent] = field(default_factory=list)
     error: bool = False
+    one_delta_per_op: bool = False  # stream the patch as several STATE_DELTA events, so a page can build up
 
     @classmethod
     def fail(cls, message: str) -> "ToolResult":
@@ -378,10 +403,12 @@ def run_agent(inp: RunAgentInput, llm: Any, cfg: AgentConfig) -> Iterator[BaseEv
                 result = _run_server_tool(cfg, call.name, state, call.arguments)
                 if not result.error and result.patch:
                     try:
-                        state = apply_patch(state, result.patch)
-                        yield StateDeltaEvent(delta=result.patch)
+                        state = apply_patch(state, result.patch)  # the whole patch must apply before any of it is sent
                     except PatchError as exc:
                         result = ToolResult.fail(str(exc))
+                    else:
+                        for ops in ([[op] for op in result.patch] if result.one_delta_per_op else [result.patch]):
+                            yield StateDeltaEvent(delta=ops)
                 if not result.error:
                     yield from result.events
                 n["msg"] += 1

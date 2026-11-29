@@ -35,5 +35,6 @@ with running(server) as url, open_page(url=url) as page:
     print("\n== the wire, as the page received it (runs of CONTENT/ARGS folded)")
     print("\n".join("  " + line for line in lines))
     print("\nstream order problems:", server.state.violations[0] or "none")
-    print("components drawn by the page:", page.locator(".tile > .caption").all_inner_texts())
+    drawn = [c.replace("→", "->") for c in page.locator(".tile > .caption").all_inner_texts()]  # redirected Windows stdout is cp1252
+    print("components drawn by the page:", drawn)
     print(ev.shot(page, "screenshot.png"))
