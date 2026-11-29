@@ -8,7 +8,7 @@ schema errors (custom components allowed): []
 schema errors with the plain Basic Catalog: component 'HtmlArtifact' is not in the catalog. Known: AudioPlayer, Button, Card, CheckBox
 
 == a click inside the sandboxed frame
-client -> server: {"name": "order", "surfaceId": "artifact", "sourceComponentId": "html-artifact", "timestamp": "2026-11-23T06:18:23.396Z", "context": {"cups": 5}}
+client -> server: {"name": "order", "surfaceId": "artifact", "sourceComponentId": "html-artifact", "timestamp": "2026-11-29T06:50:15.112Z", "context": {"cups": 5}}
 server -> client: Order for 5 cups recorded.
 saved runs/01_a2ui/open_ended/screenshot.png
 

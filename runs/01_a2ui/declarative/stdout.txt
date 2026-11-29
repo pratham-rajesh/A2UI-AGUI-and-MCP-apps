@@ -15,7 +15,7 @@ recovered: True
 
 == 3. the user types, clicks Send; the server authorizes; the agent answers
 saved runs/01_a2ui/declarative/screenshot_partial.png
-client -> server: {"name": "submit_contact", "surfaceId": "contact", "sourceComponentId": "send", "timestamp": "2026-11-23T06:18:18.451Z", "context": {"name": "Ada", "email": "ada@example.com"}}
+client -> server: {"name": "submit_contact", "surfaceId": "contact", "sourceComponentId": "send", "timestamp": "2026-11-29T06:50:10.080Z", "context": {"name": "Ada", "email": "ada@example.com"}}
 agent -> client: {"version": "v0.9.1", "updateDataModel": {"surfaceId": "contact", "path": "/status", "value": "Thanks, Ada. We will write to ada@example.com."}}
 forged action  : Rejected: action 'delete_everything' is not allowed. Allowed: submit_contact
 saved runs/01_a2ui/declarative/screenshot.png

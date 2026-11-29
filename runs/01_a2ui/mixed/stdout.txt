@@ -3,7 +3,7 @@ components in one surface: Button, Card, Column, HtmlArtifact, Text, TextField
 saved runs/01_a2ui/mixed/screenshot_before.png
 
 == 1. click 'pick' on the $3 row inside the generated region
-client -> agent: {"name": "price_pick", "surfaceId": "stand", "sourceComponentId": "html-artifact", "timestamp": "2026-11-23T06:18:20.829Z", "context": {"price": 3}}
+client -> agent: {"name": "price_pick", "surfaceId": "stand", "sourceComponentId": "html-artifact", "timestamp": "2026-11-29T06:50:12.609Z", "context": {"price": 3}}
 model turns used: 2 (the first reply tried to change components and was rejected)
 rejection shown to the model: - an action reply may only contain updateDataModel messages
 
