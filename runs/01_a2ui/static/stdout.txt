@@ -1,0 +1,14 @@
+model: scripted/offline model
+
+== the model's turn: one tool call, no A2UI written by the model
+
+== the A2UI messages the server built from that call
+{"version": "v0.9.1", "createSurface": {"surfaceId": "static", "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}}
+{"version": "v0.9.1", "updateComponents": {"surfaceId": "static", "components": [{"id": "root", "component": "Card", "child": "col"}, {"id": "col", "component": "Column",
+{"version": "v0.9.1", "updateDataModel": {"surfaceId": "static", "path": "/", "value": {"metric": {"title": "Lemonade sales today", "value": "$482", "delta": "+12% vs yes
+
+== surface state: 5 components, data model {"metric": {"title": "Lemonade sales today", "value": "$482", "delta": "+12% vs yesterday"}}
+saved runs/01_a2ui/static/screenshot.png
+
+== failure path: a tool with no fixed component
+error result: no fixed component for tool 'show_pie_chart'. Known: show_metric, show_note, show_signup

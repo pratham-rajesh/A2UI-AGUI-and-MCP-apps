@@ -1,0 +1,29 @@
+model: scripted/offline model
+
+== A2UI messages (custom catalog: https://genux.example/catalogs/basic-plus-html/v1)
+{"version": "v0.9.1", "createSurface": {"surfaceId": "artifact", "catalogId": "https://genux.example/catalogs/basic-plus-html/v1"}}
+{"version": "v0.9.1", "updateComponents": {"surfaceId": "artifact", "components": [{"id": "root", "component": "HtmlArtifact", "title": "Lemonade calc
+{"version": "v0.9.1", "updateDataModel": {"surfaceId": "artifact", "path": "/", "value": {"status": ""}}}
+schema errors (custom components allowed): []
+schema errors with the plain Basic Catalog: component 'HtmlArtifact' is not in the catalog. Known: AudioPlayer, Button, Card, CheckBox
+
+== a click inside the sandboxed frame
+client -> server: {"name": "order", "surfaceId": "artifact", "sourceComponentId": "html-artifact", "timestamp": "2026-11-23T06:18:23.396Z", "context": {"cups": 5}}
+server -> client: Order for 5 cups recorded.
+saved runs/01_a2ui/open_ended/screenshot.png
+
+== a hostile page in the same sandbox
+what the frame reported about itself:
+   parent.document: blocked
+   localStorage: blocked
+   network: blocked
+frame asked for action: wipe_database -> Rejected: action 'wipe_database' is not allowed. Allowed: order
+saved runs/01_a2ui/open_ended/screenshot_probe.png
+
+== what the sandbox does NOT protect against
+ - CPU and memory: an infinite loop in the frame can freeze the tab. Nothing here limits it.
+ - Visual deception: the frame can draw a fake login box or a misleading number inside its own rectangle.
+ - Clickjacking and layout abuse inside the frame's box; the host must size and label it.
+ - Anything the host chooses to do with a valid message. The host must check the action name itself.
+ - Side channels and browser bugs. 'allow-scripts' without 'allow-same-origin' lowers risk; it is not a proof.
+ - Content that is wrong, rude or misleading. A sandbox restricts capability, not truthfulness.
