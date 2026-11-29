@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# environments and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+.vite/
+
+# working notes that must never be committed
+PLAN.md
+PLAN*.md
+NOTES*.md
+TODO*.md
+scratch/

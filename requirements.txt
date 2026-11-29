@@ -1,0 +1,15 @@
+# Python dependencies, tested on Python 3.14 (versions resolved on the day of setup).
+# Create an environment first:  python -m venv .venv  and activate it.
+openai>=3.57
+rich>=15.0
+jsonschema>=4.26
+pyyaml>=6.0
+pytest>=9.2
+httpx>=0.28
+fastapi>=0.165
+uvicorn>=0.54
+tiktoken>=0.14
+ag-ui-protocol>=1.0.0
+a2ui-agent-sdk>=0.12.0
+# mcp 2.x renamed FastMCP to MCPServer: from mcp.server.mcpserver import MCPServer
+mcp>=2.3,<3
