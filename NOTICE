@@ -1,0 +1,13 @@
+Third-party material
+
+1. dlmastery/simple-coding-harness, genui theme
+   https://github.com/dlmastery/simple-coding-harness/tree/main/genui
+   MIT License, Copyright (c) 2026 simple-coding-harness contributors.
+   Used as a reference for lesson structure and ideas. Its lesson folders are not included here.
+
+2. A2UI v0.9.1 JSON schemas, in 01_a2ui/schema/
+   (catalog.json, common_types.json, server_to_client.json)
+   From the A2UI project, https://a2ui.org and https://github.com/a2ui-project/a2ui
+   Apache License 2.0; a copy is in 01_a2ui/schema/LICENSE.
+
+Libraries installed from PyPI and npm keep their own licenses. None of them is copied into this repository.
