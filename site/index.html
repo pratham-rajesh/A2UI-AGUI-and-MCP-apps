@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Generative UX codelabs: recorded runs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Generative UX codelabs</h1>
+  <p>Six technologies in four modes. Each page below <strong>replays a recorded offline run</strong> made with a scripted mock model: the log as it was printed, and the screenshots taken during that run. Nothing here calls a model or runs the code.</p>
+  <p><a href="https://github.com/pratham-rajesh/A2UI-AGUI-and-MCP-apps">Source code on GitHub</a></p>
+</header>
+<div class="layout">
+  <nav id="menu" aria-label="Codelabs"></nav>
+  <main>
+    <h2 id="title"></h2>
+    <p id="goal"></p>
+    <div class="controls">
+      <button type="button" id="play">Replay</button>
+      <button type="button" id="all">Show all</button>
+      <a id="code" href="#">Code and README</a>
+    </div>
+    <div id="replay" aria-live="polite"></div>
+    <details>
+      <summary>Saved test output</summary>
+      <pre id="tests"></pre>
+    </details>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+:root { color-scheme: light dark; --bg: #f1f5f9; --card: #fff; --ink: #0f172a; --muted: #475569; --line: #cbd5e1; --accent: #0f766e; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b1220; --card: #111a2e; --ink: #e2e8f0; --muted: #94a3b8; --line: #334155; --accent: #2dd4bf; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, sans-serif; }
+header, .layout { max-width: 1100px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+a { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
+nav h3 { margin: 14px 0 4px; font-size: 13px; color: var(--muted); text-transform: uppercase; }
+nav a { display: block; padding: 2px 8px; border-radius: 6px; text-decoration: none; }
+nav a[aria-current="page"] { background: var(--card); outline: 1px solid var(--line); font-weight: 600; }
+main { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+main h2 { margin: 0 0 4px; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+button { font: inherit; padding: 6px 14px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); cursor: pointer; }
+pre { margin: 0; padding: 0 12px; background: #0f172a; color: #cbd5e1; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+#replay pre:first-child { padding-top: 10px; border-radius: 8px 8px 0 0; }
+#replay pre:last-child { padding-bottom: 10px; border-radius: 0 0 8px 8px; }
+figure { margin: 0; padding: 10px 12px; background: #0f172a; }
+figure img { display: block; max-width: 100%; max-height: 520px; margin: 0 auto; border-radius: 6px; }
+figcaption { color: #94a3b8; font-size: 12px; text-align: center; }
+details { margin-top: 14px; }
+details pre { padding: 10px 12px; border-radius: 8px; }
+@media (max-width: 720px) { body { padding: 12px; } .layout { grid-template-columns: minmax(0, 1fr); } }
