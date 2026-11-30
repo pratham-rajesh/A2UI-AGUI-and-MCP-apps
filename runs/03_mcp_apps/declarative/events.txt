@@ -1,0 +1,28 @@
+== MCP connection
+tools/list -> render_dashboard, dashboard_action (app only)
+tools/call render_dashboard [from model] -> isError
+tools/call render_dashboard [from model] -> ok
+resources/read ui://genux-declarative/dashboard.html -> 8629 characters
+tools/call dashboard_action [from view] -> ok
+refused view call: tool 'render_dashboard' is not visible to apps
+refused view call: there is no tool 'no_such_tool'
+tools/call dashboard_action [from view] -> isError
+
+== bridge (host <-> view)
+view 1 -> ui/notifications/sandbox-proxy-ready
+view 1 <- ui/notifications/sandbox-resource-ready
+view 1 -> ui/initialize #1
+view 1 <- result #1
+view 1 -> ui/notifications/initialized
+view 1 <- ui/notifications/tool-input
+view 1 <- ui/notifications/tool-result
+view 1 -> ui/notifications/size-changed
+view 1 -> tools/call #2
+view 1 <- result #2
+view 1 -> ui/notifications/size-changed
+view 1 -> tools/call #3
+view 1 <- error tool 'render_dashboard' is not visible to apps #3
+view 1 -> tools/call #4
+view 1 <- error there is no tool 'no_such_tool' #4
+view 1 -> tools/call #5
+view 1 <- result #5

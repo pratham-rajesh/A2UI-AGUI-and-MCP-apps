@@ -1,0 +1,31 @@
+model: scripted/offline model (the host and the server each use one)
+
+== what the host's model was told
+  ✓ generate_view: Generated an interactive view (699 characters of HTML), shown only inside a sandbox.
+
+== a click inside the generated page
+  The server recorded your vote for mint (1 so far).
+saved runs/03_mcp_apps/open_ended/screenshot.png
+
+== the probe's own report
+  forged tools/call sent to three windows
+  view DOM: blocked
+  host DOM: blocked
+  storage: blocked
+  network: blocked
+  view says: Error: action 'delete_everything' is not allowed. Allowed: pick
+
+== tool calls that reached the host during the probe
+  tools/call generate_view [from model] -> ok
+  tools/call view_action [from view] -> isError
+  (the forged calls are not here)
+saved runs/03_mcp_apps/open_ended/screenshot_probe.png
+
+== MCP connection (host <-> server, stdio)
+  tools/list -> generate_view, view_action (app only)
+  tools/call generate_view [from model] -> ok
+  resources/read ui://genux-open/shell.html -> 10604 characters
+  tools/call view_action [from view] -> ok
+  tools/call generate_view [from model] -> ok
+  resources/read ui://genux-open/shell.html -> 10604 characters
+  tools/call view_action [from view] -> isError

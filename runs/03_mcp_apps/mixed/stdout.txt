@@ -1,0 +1,37 @@
+model: scripted/offline model (the host and the server each use one)
+
+== the tool's text for the model
+  ✓ price_planner: Planner shown: 5 catalog elements and one interactive region (model).
+selected price before: none yet
+
+== pick in the generated region -> view -> app-only tool -> one card replaced
+selected price after: $3
+status: The server accepted $3.
+generated frame was reloaded: False
+saved runs/03_mcp_apps/mixed/screenshot_picked.png
+
+== catalog button -> the same tool
+selected price: none yet
+
+== MCP connection (browser host <-> server, stdio)
+  tools/list -> price_planner, planner_action (app only)
+  tools/call price_planner [from model] -> ok
+  resources/read ui://genux-mixed/planner.html -> 11121 characters
+  tools/call planner_action [from view] -> ok
+  tools/call planner_action [from view] -> ok
+
+== text host: same server, no views (text_host.py)
+you> Help me choose a price per cup
+[price_planner]
+  Plan the price of a cup
+  Selected price: none yet
+  Price | Cups sold
+  $2 | 32
+  $2.5 | 24
+  $3 | 14
+  Actions: Clear pick
+  Prices on offer: $2, $2.5, $3. (An interactive picker needs a host that shows views.)
+assistant> Those are the numbers; picking needs a host that shows views.
+MCP connection:
+  tools/list -> price_planner, planner_action (app only)
+  tools/call price_planner [from model] -> ok

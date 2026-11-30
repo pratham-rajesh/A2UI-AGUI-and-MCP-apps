@@ -1,0 +1,32 @@
+model: scripted/offline model
+
+== How many cups did we sell this week?
+  view draws: Cups sold this week | 142 | +8%
+
+== Show me the days as a chart
+  view draws: Cups sold per day | Mon | Tue | Wed | Thu | Fri
+
+== What supplies are left?
+  view draws: Supply	In stock | Lemons	60 | Sugar (kg)	4 | Cups	210
+
+== MCP connection (host <-> server, stdio)
+  tools/list -> show_metric, show_chart, show_table
+  tools/call show_metric [from model] -> ok
+  resources/read ui://genux-static/metric.html -> 8227 characters
+  tools/call show_chart [from model] -> ok
+  resources/read ui://genux-static/chart.html -> 8217 characters
+  tools/call show_table [from model] -> ok
+  resources/read ui://genux-static/table.html -> 8217 characters
+saved runs/03_mcp_apps/static/screenshot.png
+
+== close the first view
+  view 1 -> ui/notifications/sandbox-proxy-ready
+  view 1 <- ui/notifications/sandbox-resource-ready
+  view 1 -> ui/initialize #1
+  view 1 <- result #1
+  view 1 -> ui/notifications/initialized
+  view 1 <- ui/notifications/tool-input
+  view 1 <- ui/notifications/tool-result
+  view 1 -> ui/notifications/size-changed
+  view 1 <- ui/resource-teardown #1
+  view 1 -> result #1

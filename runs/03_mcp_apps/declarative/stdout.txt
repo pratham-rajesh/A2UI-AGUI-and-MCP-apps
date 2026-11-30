@@ -1,0 +1,25 @@
+model: scripted/offline model
+
+== the model's calls (invalid spec, then corrected)
+  ✗ render_dashboard: Error: elements.sales.props: 'value' is a required property
+  ✓ render_dashboard: Lemonade this week
+saved runs/03_mcp_apps/declarative/screenshot.png
+
+== a button in the view calls the app-only tool
+  table rows now in the view: 3
+saved runs/03_mcp_apps/declarative/screenshot_after_click.png
+
+== calls the view should not get away with
+  render_dashboard: host refused: tool 'render_dashboard' is not visible to apps
+  no_such_tool: host refused: there is no tool 'no_such_tool'
+  dashboard_action: server error: Error: action 'delete_everything' is not allowed. Allowed: hide_details, show_details
+
+== MCP connection (host <-> server, stdio)
+  tools/list -> render_dashboard, dashboard_action (app only)
+  tools/call render_dashboard [from model] -> isError
+  tools/call render_dashboard [from model] -> ok
+  resources/read ui://genux-declarative/dashboard.html -> 8629 characters
+  tools/call dashboard_action [from view] -> ok
+  refused view call: tool 'render_dashboard' is not visible to apps
+  refused view call: there is no tool 'no_such_tool'
+  tools/call dashboard_action [from view] -> isError

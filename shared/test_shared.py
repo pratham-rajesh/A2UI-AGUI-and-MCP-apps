@@ -44,6 +44,15 @@ def test_cycle_and_missing_root_are_reported():
     assert validate_spec({"root": "x", "elements": {"y": {}}})[0].startswith("spec.root")
 
 
+@pytest.mark.parametrize("spec", [
+    {"root": "a", "elements": {"a": {"type": "Stack", "children": "a"}}},
+    {"root": "a", "elements": {"a": {"type": "Stack", "children": [{}]}}},
+    {"root": ["a"], "elements": {"a": {"type": "Stack"}}},
+])
+def test_wrongly_typed_ids_are_errors_not_crashes(spec):
+    assert validate_spec(spec)
+
+
 def test_generated_view_needs_explicit_opt_in():
     spec = {"root": "g", "elements": {"g": {"type": "GeneratedView", "props": {"html": "<b>x</b>"}}}}
     assert validate_spec(spec)  # core catalog rejects it

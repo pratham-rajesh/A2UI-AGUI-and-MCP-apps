@@ -1,0 +1,36 @@
+== MCP connection
+tools/list -> show_metric, show_chart, show_table
+tools/call show_metric [from model] -> ok
+resources/read ui://genux-static/metric.html -> 8227 characters
+tools/call show_chart [from model] -> ok
+resources/read ui://genux-static/chart.html -> 8217 characters
+tools/call show_table [from model] -> ok
+resources/read ui://genux-static/table.html -> 8217 characters
+
+== bridge (host <-> view)
+view 1 -> ui/notifications/sandbox-proxy-ready
+view 1 <- ui/notifications/sandbox-resource-ready
+view 1 -> ui/initialize #1
+view 1 <- result #1
+view 1 -> ui/notifications/initialized
+view 1 <- ui/notifications/tool-input
+view 1 <- ui/notifications/tool-result
+view 1 -> ui/notifications/size-changed
+view 2 -> ui/notifications/sandbox-proxy-ready
+view 2 <- ui/notifications/sandbox-resource-ready
+view 2 -> ui/initialize #1
+view 2 <- result #1
+view 2 -> ui/notifications/initialized
+view 2 <- ui/notifications/tool-input
+view 2 <- ui/notifications/tool-result
+view 2 -> ui/notifications/size-changed
+view 3 -> ui/notifications/sandbox-proxy-ready
+view 3 <- ui/notifications/sandbox-resource-ready
+view 3 -> ui/initialize #1
+view 3 <- result #1
+view 3 -> ui/notifications/initialized
+view 3 <- ui/notifications/tool-input
+view 3 <- ui/notifications/tool-result
+view 3 -> ui/notifications/size-changed
+view 1 <- ui/resource-teardown #1
+view 1 -> result #1

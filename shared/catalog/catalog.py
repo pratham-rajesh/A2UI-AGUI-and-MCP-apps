@@ -146,7 +146,7 @@ def validate_spec(spec: Any, allowed_types: list[str] | None = None) -> list[str
     root = spec.get("root")
     if not isinstance(elements, dict) or not elements:
         return ["spec.elements must be a non-empty object keyed by element id"]
-    if root not in elements:
+    if not isinstance(root, str) or root not in elements:
         return [f"spec.root {root!r} is not a key of spec.elements"]
 
     errors: list[str] = []
@@ -162,9 +162,12 @@ def validate_spec(spec: Any, allowed_types: list[str] | None = None) -> list[str
             where = ".".join(str(p) for p in err.absolute_path)
             errors.append(f"elements.{eid}.props{'.' + where if where else ''}: {err.message[:120]}")
         kids = el.get("children", [])
+        if not isinstance(kids, list) or not all(isinstance(kid, str) for kid in kids):
+            errors.append(f"elements.{eid}.children: must be a list of element ids")
+            continue
         if kids and not CATALOG[etype].get("container"):
             errors.append(f"elements.{eid}: {etype} cannot have children")
-        for kid in kids if isinstance(kids, list) else []:
+        for kid in kids:
             if kid not in elements:
                 errors.append(f"elements.{eid}.children: unknown element id {kid!r}")
     errors.extend(_cycle_errors(elements, root))
@@ -183,6 +186,8 @@ def _cycle_errors(elements: dict[str, Any], root: str) -> list[str]:
         out: list[str] = []
         kids = elements[eid].get("children", []) if isinstance(elements[eid], dict) else []
         for kid in kids if isinstance(kids, list) else []:
+            if not isinstance(kid, str):
+                continue  # already reported
             out.extend(walk(kid, stack + (eid,)))
         return out
 

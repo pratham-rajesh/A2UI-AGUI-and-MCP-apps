@@ -7,12 +7,18 @@ real execution; the label says whether the model was scripted or live.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from . import llm
 from .shot import snap
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Every demo imports this module. Piped output on Windows defaults to a legacy code page that
+# cannot print some characters the pages show, so demos always write UTF-8.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 class Evidence:

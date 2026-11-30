@@ -1,0 +1,32 @@
+== MCP connection
+tools/list -> generate_view, view_action (app only)
+tools/call generate_view [from model] -> ok
+resources/read ui://genux-open/shell.html -> 10604 characters
+tools/call view_action [from view] -> ok
+tools/call generate_view [from model] -> ok
+resources/read ui://genux-open/shell.html -> 10604 characters
+tools/call view_action [from view] -> isError
+
+== bridge (host <-> view)
+view 1 -> ui/notifications/sandbox-proxy-ready
+view 1 <- ui/notifications/sandbox-resource-ready
+view 1 -> ui/initialize #1
+view 1 <- result #1
+view 1 -> ui/notifications/initialized
+view 1 <- ui/notifications/tool-input
+view 1 <- ui/notifications/tool-result
+view 1 -> ui/notifications/size-changed
+view 1 -> tools/call #2
+view 1 <- result #2
+view 1 -> ui/notifications/size-changed
+view 2 -> ui/notifications/sandbox-proxy-ready
+view 2 <- ui/notifications/sandbox-resource-ready
+view 2 -> ui/initialize #1
+view 2 <- result #1
+view 2 -> ui/notifications/initialized
+view 2 <- ui/notifications/tool-input
+view 2 <- ui/notifications/tool-result
+view 2 -> ui/notifications/size-changed
+view 2 -> tools/call #2
+view 2 <- result #2
+view 2 -> ui/notifications/size-changed

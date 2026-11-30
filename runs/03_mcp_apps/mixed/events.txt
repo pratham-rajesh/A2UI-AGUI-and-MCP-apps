@@ -1,0 +1,21 @@
+== MCP connection
+tools/list -> price_planner, planner_action (app only)
+tools/call price_planner [from model] -> ok
+resources/read ui://genux-mixed/planner.html -> 11121 characters
+tools/call planner_action [from view] -> ok
+tools/call planner_action [from view] -> ok
+
+== bridge (host <-> view)
+view 1 -> ui/notifications/sandbox-proxy-ready
+view 1 <- ui/notifications/sandbox-resource-ready
+view 1 -> ui/initialize #1
+view 1 <- result #1
+view 1 -> ui/notifications/initialized
+view 1 <- ui/notifications/tool-input
+view 1 <- ui/notifications/tool-result
+view 1 -> ui/notifications/size-changed
+view 1 -> tools/call #2
+view 1 <- result #2
+view 1 -> ui/notifications/size-changed
+view 1 -> tools/call #3
+view 1 <- result #3
