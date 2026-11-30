@@ -1,0 +1,15 @@
+✔ the page survives the trip through a string literal unchanged (2.0361ms)
+✔ a half-streamed document is never drawn (0.1339ms)
+✔ an oversized or empty document is refused (1.1558ms)
+✔ a reply that is not OpenUI Lang is corrected (0.4914ms)
+✔ the server checks the action name and its value (0.1813ms)
+✔ a click inside the frame reaches the server (1058.9128ms)
+✔ the probe is contained and its action refused (377.8759ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1845.7387

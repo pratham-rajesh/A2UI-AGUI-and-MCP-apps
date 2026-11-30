@@ -1,0 +1,24 @@
+model: scripted/offline model
+
+== the stream (missing definition first, then corrected)
+  attempt 1: 24 chunks, rejected: week: Chart labels: Invalid input: expected array, received undefined; days is used but never defined
+  attempt 2: 27 chunks, accepted
+  first drawable tree after chunk 4
+  trees drawn by the page: 12
+saved runs/05_openui/declarative/screenshot_react.png
+
+== action round trip (React renderer)
+  table rows now on the page: 3
+  the update the server wrote:
+    server_details = Table(["Day", "Cups"], [["Mon", 24], ["Tue", 31], ["Wed", 27]])
+    root = Stack([title, sales, week, show, hide, server_details])
+
+== token comparison for the same dashboard
+  OpenUI Lang                    105 tokens    322 characters
+  JSON element map (compact)     172 tokens    632 characters
+  JSON patch lines               242 tokens    874 characters
+  (one small example, not a benchmark)
+
+== the same program in the DOM renderer
+  Lemonade this week | Cups sold | 142 | +8% | Mon | Tue | Wed | Thu | Fri | Show details | Hide details
+saved runs/05_openui/declarative/screenshot_dom.png

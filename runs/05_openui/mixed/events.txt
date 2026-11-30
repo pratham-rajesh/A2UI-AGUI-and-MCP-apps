@@ -1,0 +1,6 @@
+attempt 1: 111 chunks, accepted
+first drawable tree after chunk 5
+action frame: price_pick
+server update: picked = MetricCard("Selected price", "$3")
+action catalog: reset_pick
+server update: picked = MetricCard("Selected price", "none yet")

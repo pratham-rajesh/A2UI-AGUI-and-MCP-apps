@@ -1,0 +1,25 @@
+✔ the tokenizer reads strings with escapes, numbers and punctuation (1.1733ms)
+✔ a statement ends at a newline outside brackets and strings, and comments are dropped (0.1787ms)
+✔ the whole program resolves, including names used before they are defined (1.8868ms)
+✔ while streaming, forward references fill in and nothing half-written is drawn (0.6408ms)
+✔ a name never defined is reported (0.102ms)
+✔ a cycle is reported (0.0786ms)
+✔ an unknown component is reported (0.0602ms)
+✔ an unknown action is reported (0.0892ms)
+✔ an unclosed bracket is reported (0.068ms)
+✔ no root is reported (0.0748ms)
+✔ very deep nesting is reported (0.1432ms)
+✔ an object key cannot reach the prototype (0.1372ms)
+✔ the official parser reads the same trees (4.1297ms)
+✔ the broken program is explained to the model and the second one succeeds (2.5182ms)
+✔ an update is more OpenUI Lang, and it never duplicates (0.5803ms)
+✔ buttons round-trip with the React renderer (1115.0663ms)
+✔ buttons round-trip with the DOM renderer (552.3398ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2090.7122

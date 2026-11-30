@@ -1,0 +1,10 @@
+model: scripted/offline model
+
+== How many cups did we sell this week?
+  program: root = MetricCard("Cups sold this week", "142", "+8%")
+  DOM renderer draws: Cups sold this week | 142 | +8%
+saved runs/05_openui/static/screenshot.png
+
+== server log
+  attempt 1: 4 chunks, rejected: root: MetricCard value: Invalid input: expected string, received number; there is no drawable root = ... statement
+  attempt 2: 5 chunks, accepted

@@ -1,0 +1,16 @@
+✔ the argument order in the prompt comes from the schema (0.5437ms)
+✔ one line becomes one element with named props (1.7803ms)
+✔ a wrong type is reported (0.4637ms)
+✔ too many arguments is reported (0.084ms)
+✔ a component outside this mode is reported (0.0768ms)
+✔ plain prose is reported (0.0558ms)
+✔ the correction loop sends the reason back and recovers (0.6791ms)
+✔ the DOM renderer draws the card and keeps markup as text (1083.2772ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1493.8699

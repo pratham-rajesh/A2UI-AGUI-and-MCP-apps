@@ -1,0 +1,4 @@
+attempt 1: 13 chunks, accepted
+accepted frame action pick
+attempt 1: 15 chunks, accepted
+refused frame action delete_everything: action 'delete_everything' is not allowed

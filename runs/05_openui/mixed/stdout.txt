@@ -1,0 +1,18 @@
+model: scripted/offline model
+the mock waits 25 ms per 12-character chunk so the stream can be watched
+
+== while streaming
+  status running; catalog card drawn; generated frames: 0; raw source so far: 312 characters
+saved runs/05_openui/mixed/screenshot_streaming.png
+
+== finished
+  attempt 1: 111 chunks, accepted
+  first drawable tree after chunk 5
+
+== pick in the generated frame -> server -> one new line
+  picked = MetricCard("Selected price", "$3")
+  frame was reloaded: false
+saved runs/05_openui/mixed/screenshot_picked.png
+
+== catalog button -> server -> one new line
+  picked = MetricCard("Selected price", "none yet")

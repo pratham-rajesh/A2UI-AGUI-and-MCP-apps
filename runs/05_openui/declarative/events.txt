@@ -1,0 +1,4 @@
+attempt 1: 24 chunks, rejected: week: Chart labels: Invalid input: expected array, received undefined; days is used but never defined
+attempt 2: 27 chunks, accepted
+first drawable tree after chunk 4
+accepted catalog action show_details

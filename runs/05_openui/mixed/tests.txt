@@ -1,0 +1,13 @@
+✔ the catalog part is drawable before the HtmlArtifact line arrives (1.0993ms)
+✔ the page needs a Stack root, exactly one HtmlArtifact and the picked card (0.1912ms)
+✔ a missing region is explained and corrected (8.6707ms)
+✔ each source has its own actions and values are checked (0.4267ms)
+✔ a pick changes one card and leaves the frame alone (1207.5324ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1677.5497
