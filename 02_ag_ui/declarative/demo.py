@@ -12,7 +12,7 @@ from serve import running  # noqa: E402
 
 from shared import llm  # noqa: E402
 from shared.evidence import Evidence  # noqa: E402
-from shared.shot import open_page  # noqa: E402
+from shared.shot import open_page, wait_until  # noqa: E402
 
 SETTLED = "document.getElementById('status').dataset.status !== 'running'"
 
@@ -37,19 +37,19 @@ with running(server) as url, open_page(url=url) as page:
     log = []
     page.fill("#prompt", "Show me the lemonade dashboard")
     page.click("#send")
-    page.wait_for_function(SETTLED)
+    wait_until(page, SETTLED)
     log += show("run 1: two rejected specs, then the dashboard arrives element by element", 0)
     print(ev.shot(page, "screenshot.png"))
 
     page.click("button[data-action='refresh_sales']")
-    page.wait_for_function("window.aguiClient.runCount === 2 && " + SETTLED)
+    wait_until(page, "window.aguiClient.runCount === 2 && " + SETTLED)
     log += show("run 2: the Refresh button sends an allowed action; one small delta comes back", 1)
     print("revenue card now reads:", page.inner_text("[data-id='total'] .value"))
     print(ev.shot(page, "screenshot_after_click.png"))
 
     calls = len(getattr(mock, "calls", []))
     page.evaluate("window.aguiClient.sendAction('delete_all_orders', {})")  # forged from the console
-    page.wait_for_function("window.aguiClient.runCount === 3 && " + SETTLED)
+    wait_until(page, "window.aguiClient.runCount === 3 && " + SETTLED)
     log += show("run 3: a forged action", 2)
     print("page status:", page.inner_text("#status"))
     print("model calls made for the forged action:", len(getattr(mock, "calls", [])) - calls)

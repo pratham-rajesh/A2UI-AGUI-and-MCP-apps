@@ -9,7 +9,7 @@ import app  # noqa: E402
 from shared import llm  # noqa: E402
 from shared.evidence import Evidence  # noqa: E402
 from shared.sandbox.sandbox import LIMITATIONS  # noqa: E402
-from shared.shot import open_page  # noqa: E402
+from shared.shot import open_page, wait_until  # noqa: E402
 
 ev = Evidence("01_a2ui", "open_ended")
 print(f"model: {ev.label()}")
@@ -34,7 +34,7 @@ with open_page(page_html, height=420) as page:
         frame = page.frame_locator("iframe.genux-sandbox")
         frame.locator("#cups").fill("5")
         frame.locator("#order").click()
-        page.wait_for_function("window.a2uiOutbox.length > 0")
+        wait_until(page, "window.a2uiOutbox.length > 0")
         action = page.evaluate("window.a2uiOutbox[0]")
         print("client -> server:", json.dumps(action))
         reply = app.server_on_action(action)
@@ -45,7 +45,7 @@ print("\n== a hostile page in the same sandbox")
 hostile = app.a2ui.render_surface_html(app.build_store(app.messages_for(app.PROBE_HTML)).get(app.SID), "probe", "probe page")
 with open_page(hostile, height=360) as page:
     if page is not None:
-        page.wait_for_function("window.a2uiOutbox.length > 0")
+        wait_until(page, "window.a2uiOutbox.length > 0")
         print("what the frame reported about itself:")
         for line in page.frame_locator("iframe.genux-sandbox").locator("#r").inner_text().splitlines():
             print("  ", line)

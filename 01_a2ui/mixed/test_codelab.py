@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import app  # noqa: E402
 import scripted  # noqa: E402
 from shared import llm  # noqa: E402
-from shared.shot import browser_available, open_page  # noqa: E402
+from shared.shot import browser_available, open_page, wait_until  # noqa: E402
 
 ACTION = {"name": "price_pick", "surfaceId": "stand", "sourceComponentId": "html-artifact", "context": {"price": 3}}
 
@@ -53,7 +53,7 @@ def test_both_kinds_of_control_send_actions_and_the_page_updates():
         page.frame_locator("iframe.genux-sandbox").locator("button[data-p='3']").click()
         page.fill("input#note", "no ice")
         page.click("button#send")
-        page.wait_for_function("window.a2uiOutbox.length >= 2")
+        wait_until(page, "window.a2uiOutbox.length >= 2")
         first, second = page.evaluate("window.a2uiOutbox")
         for m in app.agent_turn(mock, first):
             page.evaluate("(m) => window.a2uiApply(m)", m)

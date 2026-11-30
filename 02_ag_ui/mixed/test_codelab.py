@@ -15,7 +15,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from serve import parse_sse, run_input, running, user  # noqa: E402
 
 from shared import llm  # noqa: E402
-from shared.shot import browser_available, open_page  # noqa: E402
+from shared.shot import browser_available, open_page, wait_until  # noqa: E402
 
 DONE = "document.getElementById('status').dataset.status === 'finished'"
 
@@ -106,14 +106,14 @@ def test_a_forged_action_never_reaches_the_model():
 def drive(page, confirm: bool):
     page.fill("#prompt", "order please")
     page.click("#send")
-    page.wait_for_function(DONE)
+    wait_until(page, DONE)
     page.frame_locator("iframe.genux-sandbox").locator("body").evaluate("() => { window.kept = 'same frame' }")
     page.frame_locator("iframe.genux-sandbox").locator("button[data-price='3']").click()
     page.wait_for_selector("#confirm-yes")
     kept = page.frame_locator("iframe.genux-sandbox").locator("body").evaluate("() => window.kept || null")
     picked = page.inner_text("[data-id='picked'] .value")
     page.click("#confirm-yes" if confirm else "#confirm-no")
-    page.wait_for_function("window.aguiClient.runCount === 3 && " + DONE)
+    wait_until(page, "window.aguiClient.runCount === 3 && " + DONE)
     return kept, picked, page.locator("#orders li").all_inner_texts()
 
 

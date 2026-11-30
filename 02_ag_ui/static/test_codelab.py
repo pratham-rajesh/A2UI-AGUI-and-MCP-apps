@@ -15,7 +15,7 @@ from serve import parse_sse, run_input, running, user  # noqa: E402
 
 from shared import llm  # noqa: E402
 from shared.catalog.catalog import CATALOG  # noqa: E402
-from shared.shot import browser_available, open_page  # noqa: E402
+from shared.shot import browser_available, open_page, wait_until  # noqa: E402
 
 
 def stream(replies=scripted.REPLIES):
@@ -83,7 +83,7 @@ def test_page_draws_only_components_whose_call_succeeded():
     with running(server) as url, open_page(url=url) as page:
         page.fill("#prompt", "sales please")
         page.click("#send")
-        page.wait_for_function("document.getElementById('status').dataset.status === 'finished'")
+        wait_until(page, "document.getElementById('status').dataset.status === 'finished'")
         captions = page.locator(".tile > .caption").all_inner_texts()  # not the chart's own title
         value = page.inner_text(".tile .metric .value")
         wire = len(page.evaluate("window.aguiWire"))
@@ -98,7 +98,7 @@ def test_markup_in_props_is_shown_as_text_not_run():
     with running(server) as url, open_page(url=url) as page:
         page.fill("#prompt", "x")
         page.click("#send")
-        page.wait_for_function("document.getElementById('status').dataset.status === 'finished'")
+        wait_until(page, "document.getElementById('status').dataset.status === 'finished'")
         page.wait_for_timeout(200)
         pwned = page.evaluate("window.pwned")
         shown = page.inner_text(".tile .metric")

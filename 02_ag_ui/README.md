@@ -6,7 +6,7 @@ AG-UI is the event protocol between an agent and a frontend: one `RunAgentInput`
 |---|---|---|---|
 | Static | [static](static/) | `TOOL_CALL_*` choosing one of three pre-built components | 8 |
 | Declarative | [declarative](declarative/) | `STATE_SNAPSHOT` and `STATE_DELTA` (JSON Patch) over a catalog spec | 8 |
-| Open-ended | [open_ended](open_ended/) | a `CUSTOM` event with HTML, into a sandbox | 5 |
+| Open-ended | [open_ended](open_ended/) | a `CUSTOM` event with HTML, into a sandbox | 6 |
 | Mixed | [mixed](mixed/) | state-driven catalog, one generated region, a client tool | 14 |
 
 Shared code, 34 tests:

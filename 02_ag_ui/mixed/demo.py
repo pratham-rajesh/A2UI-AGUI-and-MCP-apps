@@ -12,7 +12,7 @@ from serve import running  # noqa: E402
 
 from shared import llm  # noqa: E402
 from shared.evidence import Evidence  # noqa: E402
-from shared.shot import open_page  # noqa: E402
+from shared.shot import open_page, wait_until  # noqa: E402
 
 SETTLED = "document.getElementById('status').dataset.status !== 'running'"
 
@@ -36,7 +36,7 @@ with running(server) as url, open_page(url=url) as page:
         sys.exit(0)
     page.fill("#prompt", "Help me order lemonade supplies")
     page.click("#send")
-    page.wait_for_function(SETTLED)
+    wait_until(page, SETTLED)
     show("run 1: catalog elements and one generated region arrive as state", 0)
 
     page.frame_locator("iframe.genux-sandbox").locator("button[data-price='3']").click()
@@ -46,7 +46,7 @@ with running(server) as url, open_page(url=url) as page:
     print(ev.shot(page, "screenshot_confirm.png"))
 
     page.click("#confirm-yes")
-    page.wait_for_function("window.aguiClient.runCount === 3 && " + SETTLED)
+    wait_until(page, "window.aguiClient.runCount === 3 && " + SETTLED)
     show("run 3: the user's answer goes back as a tool message; now record_order runs", 2)
     print("orders on the page:", [t.replace("—", "-") for t in page.locator("#orders li").all_inner_texts()])
     print(ev.shot(page, "screenshot_recorded.png"))

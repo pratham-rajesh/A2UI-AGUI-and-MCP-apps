@@ -33,6 +33,8 @@ from shared.render_html import CSS  # noqa: E402
 from shared.sandbox import sandbox as sb  # noqa: E402
 
 MAX_BODY = 1_000_000
+# frame-src 'none' in here is what stops a generated frame from navigating itself away.
+PAGE_CSP = sb.HOST_PAGE_CSP + "; connect-src 'self'"
 
 EXTRA_CSS = """
 .bubble{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;margin:6px 0}
@@ -82,8 +84,8 @@ def make_app(title: str, note: str, llm: Any, cfg: agui.AgentConfig | Callable[[
     app.state.violations = []   # ordering problems found by verify_stream, per run
 
     @app.get("/", response_class=HTMLResponse)
-    def index() -> str:
-        return page_html(title, note, config)
+    def index() -> HTMLResponse:
+        return HTMLResponse(page_html(title, note, config), headers={"Content-Security-Policy": PAGE_CSP})
 
     @app.post("/agent")
     async def agent(request: Request):

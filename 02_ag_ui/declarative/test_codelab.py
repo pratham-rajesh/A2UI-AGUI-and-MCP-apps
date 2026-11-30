@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from serve import parse_sse, run_input, running, user  # noqa: E402
 
 from shared import llm  # noqa: E402
-from shared.shot import browser_available, open_page  # noqa: E402
+from shared.shot import browser_available, open_page, wait_until  # noqa: E402
 
 
 def post(server, **kw):
@@ -96,14 +96,14 @@ def test_page_builds_the_dashboard_and_a_click_updates_it():
     with running(server) as url, open_page(url=url) as page:
         page.fill("#prompt", "dashboard please")
         page.click("#send")
-        page.wait_for_function(done)
+        wait_until(page, done)
         before = page.inner_text("[data-id='total'] .value")
         skeletons = page.locator(".skeleton").count()
         page.click("button[data-action='refresh_sales']")
-        page.wait_for_function("document.querySelector(\"[data-id='total'] .value\").textContent === '$355' && " + done)
+        wait_until(page, "document.querySelector(\"[data-id='total'] .value\").textContent === '$355' && " + done)
         calls_before = len(mock.calls)
         page.evaluate("window.aguiClient.sendAction('delete_all_orders', {})")
-        page.wait_for_function("document.getElementById('status').dataset.status === 'error'")
+        wait_until(page, "document.getElementById('status').dataset.status === 'error'")
         status = page.inner_text("#status")
         after = page.inner_text("[data-id='total'] .value")
     assert before == "$320" and skeletons == 0 and after == "$355"

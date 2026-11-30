@@ -12,7 +12,7 @@ from serve import running  # noqa: E402
 
 from shared import llm  # noqa: E402
 from shared.evidence import Evidence  # noqa: E402
-from shared.shot import open_page  # noqa: E402
+from shared.shot import open_page, wait_until  # noqa: E402
 
 SETTLED = "document.getElementById('status').dataset.status !== 'running'"
 
@@ -36,14 +36,14 @@ with running(server) as url, open_page(url=url) as page:
         sys.exit(0)
     page.fill("#prompt", "I want to work out an order")
     page.click("#send")
-    page.wait_for_function(SETTLED)
+    wait_until(page, SETTLED)
     show("run 1: the HTML arrives in a CUSTOM event", server, 0)
     frame = page.frame_locator("iframe.genux-sandbox")
     frame.locator("#cups").fill("4")
     print("total computed inside the frame:", frame.locator("#total").inner_text())
     print("iframe sandbox attribute:", page.get_attribute("iframe.genux-sandbox", "sandbox"))
     frame.locator("#order").click()
-    page.wait_for_function("window.aguiClient.runCount === 2 && " + SETTLED)
+    wait_until(page, "window.aguiClient.runCount === 2 && " + SETTLED)
     show("run 2: the frame's Order button came back as an allowed action", server, 1)
     print(ev.shot(page, "screenshot.png"))
 
@@ -52,7 +52,7 @@ probe = app.build_app(mock)
 with running(probe) as url, open_page(url=url) as page:
     page.fill("#prompt", "show the probe")
     page.click("#send")
-    page.wait_for_function("window.aguiClient.runCount === 2 && " + SETTLED)
+    wait_until(page, "window.aguiClient.runCount === 2 && " + SETTLED)
     print("\n== hostile document (scripted), same wire")
     print("what the frame could do:")
     print("\n".join("  " + line for line in page.frame_locator("iframe.genux-sandbox").locator("#r").inner_text().splitlines()))

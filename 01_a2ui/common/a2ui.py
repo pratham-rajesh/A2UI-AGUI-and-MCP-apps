@@ -32,6 +32,7 @@ from shared.sandbox.sandbox import (  # noqa: E402
     FRAME_SDK_JS,
     HOST_LISTENER_JS,
     sandbox_iframe,
+    HOST_PAGE_CSP,
     validate_event,
 )
 
@@ -345,7 +346,8 @@ def render_surface_html(surface: Surface, title: str = "A2UI surface", banner: s
     note = f'<div class="caption" style="margin-bottom:8px">{_e(banner)}</div>' if banner else ""
     outbox = '<p class="caption">Messages the client sends to the agent:</p><pre id="outbox"></pre>' if show_outbox else ""
     return (
-        f"<!doctype html><html><head><meta charset=utf-8><title>{_e(title)}</title><style>{BASE_CSS}{A2UI_CSS}</style></head>"
+        f'<!doctype html><html><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="{HOST_PAGE_CSP}">'
+        f"<title>{_e(title)}</title><style>{BASE_CSS}{A2UI_CSS}</style></head>"
         f'<body data-surface="{_e(surface.id)}"><div class="page">{note}<div class="surface">{root}</div>{outbox}</div>'
         f'<script type="application/json" id="model">{model_json}</script><script>{HOST_LISTENER_JS}{PAGE_JS}</script></body></html>'
     )

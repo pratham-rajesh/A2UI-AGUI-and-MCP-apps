@@ -6,7 +6,7 @@ A2UI describes a UI as a stream of messages: `createSurface`, `updateComponents`
 |---|---|---|---|
 | Static | [static](static/) | picks one fixed component | 7 |
 | Declarative | [declarative](declarative/) | writes A2UI messages against the Basic Catalog | 10 |
-| Open-ended | [open_ended](open_ended/) | writes HTML for a custom `HtmlArtifact` component | 7 |
+| Open-ended | [open_ended](open_ended/) | writes HTML for a custom `HtmlArtifact` component | 8 |
 | Mixed | [mixed](mixed/) | catalog components plus one `HtmlArtifact` region | 6 |
 
 Shared code: [common/a2ui.py](common/a2ui.py) (builders, official-schema validation, surface state, renderer) and [../shared](../shared) (catalog, sandbox, correction loop, mock model).

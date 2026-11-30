@@ -9,7 +9,7 @@ import app  # noqa: E402
 import scripted  # noqa: E402
 from shared import llm  # noqa: E402
 from shared.evidence import Evidence  # noqa: E402
-from shared.shot import open_page  # noqa: E402
+from shared.shot import open_page, wait_until  # noqa: E402
 
 ev = Evidence("01_a2ui", "mixed")
 print(f"model: {ev.label()}")
@@ -36,7 +36,7 @@ with open_page(page_html, height=620) as page:
     print(ev.shot(page, "screenshot_before.png"))
     print("\n== 1. click 'pick' on the $3 row inside the generated region")
     page.frame_locator("iframe.genux-sandbox").locator("button[data-p='3']").click()
-    page.wait_for_function("window.a2uiOutbox.length >= 1")
+    wait_until(page, "window.a2uiOutbox.length >= 1")
     action = page.evaluate("window.a2uiOutbox[0]")
     print("client -> agent:", json.dumps(action))
     deliver(page, action)  # reply 1 is wrong; the correction loop asks again and gets reply 2
@@ -46,7 +46,7 @@ with open_page(page_html, height=620) as page:
     print("\n== 2. type a note in the catalog text field and press Send order")
     page.fill("input#note", "no ice please")
     page.click("button#send")
-    page.wait_for_function("window.a2uiOutbox.length >= 2")
+    wait_until(page, "window.a2uiOutbox.length >= 2")
     action = page.evaluate("window.a2uiOutbox[1]")
     print("client -> agent context:", json.dumps(action["context"]))
     deliver(page, action)

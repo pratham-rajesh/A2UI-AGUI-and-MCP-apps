@@ -6,6 +6,7 @@ records a skip. Nothing here pretends a screenshot was taken.
 
 from __future__ import annotations
 
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
@@ -35,6 +36,20 @@ def open_page(html_text: str | None = None, url: str | None = None, width: int =
     finally:
         browser.close()
         pw.stop()
+
+
+def wait_until(page: object, expression: str, timeout: float = 30) -> None:
+    """Poll ``expression`` from outside the page until it is true.
+
+    Playwright's ``wait_for_function`` evaluates the string inside the page, which a page CSP without
+    'unsafe-eval' refuses. Each ``evaluate`` call is a debugger evaluation, so the page keeps the
+    same policy under test as in real use.
+    """
+    deadline = time.monotonic() + timeout
+    while not page.evaluate(expression):  # type: ignore[attr-defined]
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"page never satisfied: {expression}")
+        page.wait_for_timeout(50)  # type: ignore[attr-defined]
 
 
 def snap(page: object | None, out_png: Path) -> bool:

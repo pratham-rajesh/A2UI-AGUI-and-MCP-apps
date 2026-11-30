@@ -12,7 +12,7 @@ from serve import running  # noqa: E402
 
 from shared import llm  # noqa: E402
 from shared.evidence import Evidence  # noqa: E402
-from shared.shot import open_page  # noqa: E402
+from shared.shot import open_page, wait_until  # noqa: E402
 
 ev = Evidence("02_ag_ui", "static")
 print(f"model: {ev.label()}")
@@ -26,7 +26,7 @@ with running(server) as url, open_page(url=url) as page:
     print("\n== user types a prompt; the script replies whatever it is")
     page.fill("#prompt", "Show me this week's lemonade sales")
     page.click("#send")
-    page.wait_for_function("document.getElementById('status').dataset.status !== 'running'")
+    wait_until(page, "document.getElementById('status').dataset.status !== 'running'")
     print("status:", page.inner_text("#status"))
 
     events = server.state.runs[0]

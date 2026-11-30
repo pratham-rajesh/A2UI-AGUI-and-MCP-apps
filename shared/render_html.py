@@ -9,7 +9,7 @@ from __future__ import annotations
 import html
 from typing import Any
 
-from .sandbox.sandbox import FRAME_SDK_JS, HOST_LISTENER_JS, sandbox_iframe
+from .sandbox.sandbox import FRAME_SDK_JS, HOST_LISTENER_JS, HOST_PAGE_CSP, sandbox_iframe
 
 CSS = """
 body{font:15px/1.5 system-ui,Segoe UI,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}
@@ -92,7 +92,8 @@ def render_page(spec: dict[str, Any], title: str = "GenUX", banner: str = "") ->
     body = render_spec(spec)
     note = f'<div class="caption" style="margin-bottom:8px">{_e(banner)}</div>' if banner else ""
     return (
-        f"<!doctype html><html><head><meta charset=utf-8><title>{_e(title)}</title><style>{CSS}</style></head>"
+        f'<!doctype html><html><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="{HOST_PAGE_CSP}">'
+        f"<title>{_e(title)}</title><style>{CSS}</style></head>"
         f'<body><div class="page">{note}{body}</div><script>{HOST_LISTENER_JS}</script></body></html>'
     )
 

@@ -1,5 +1,5 @@
 model: scripted/offline model
-server: http://127.0.0.1:57907  (POST /agent streams text/event-stream)
+server: http://127.0.0.1:54311  (POST /agent streams text/event-stream)
 
 == user types a prompt; the script replies whatever it is
 status: finished
