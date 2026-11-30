@@ -13,42 +13,42 @@ Six generative-UI technologies, each built in four modes (static, declarative, o
 - [Declarative UX](01_a2ui/declarative/)
 - [Open-Ended UX](01_a2ui/open_ended/)
 - [Mixed Mode UX](01_a2ui/mixed/)
-- YouTube Code Walkthrough: **TODO** (add link)
+- [Video walkthrough](YOUR_YOUTUBE_LINK)
 
 ## 2. AG-UI
 - [Static UX](02_ag_ui/static/)
 - [Declarative UX](02_ag_ui/declarative/)
 - [Open-Ended UX](02_ag_ui/open_ended/)
 - [Mixed Mode UX](02_ag_ui/mixed/)
-- YouTube Code Walkthrough: **TODO** (add link)
+- [Video walkthrough](YOUR_YOUTUBE_LINK)
 
 ## 3. MCP Apps
 - [Static UX](03_mcp_apps/static/)
 - [Declarative UX](03_mcp_apps/declarative/)
 - [Open-Ended UX](03_mcp_apps/open_ended/)
 - [Mixed Mode UX](03_mcp_apps/mixed/)
-- YouTube Code Walkthrough: **TODO** (add link)
+- [Video walkthrough](YOUR_YOUTUBE_LINK)
 
 ## 4. JSON Render
 - [Static UX](04_json_render/static/)
 - [Declarative UX](04_json_render/declarative/)
 - [Open-Ended UX](04_json_render/open_ended/)
 - [Mixed Mode UX](04_json_render/mixed/)
-- YouTube Code Walkthrough: **TODO** (add link)
+- [Video walkthrough](YOUR_YOUTUBE_LINK)
 
 ## 5. OpenUI
 - [Static UX](05_openui/static/)
 - [Declarative UX](05_openui/declarative/)
 - [Open-Ended UX](05_openui/open_ended/)
 - [Mixed Mode UX](05_openui/mixed/)
-- YouTube Code Walkthrough: **TODO** (add link)
+- [Video walkthrough](YOUR_YOUTUBE_LINK)
 
 ## 6. Harness Integration
 - [Static UX](06_harness/static/)
 - [Declarative UX](06_harness/declarative/)
 - [Open-Ended UX](06_harness/open_ended/)
 - [Mixed Mode UX](06_harness/mixed/)
-- YouTube Code Walkthrough: **TODO** (add link)
+- [Video walkthrough](YOUR_YOUTUBE_LINK)
 
 ## Final Submission
 - Live Website: **TODO** (add link)
