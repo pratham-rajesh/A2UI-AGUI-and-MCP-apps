@@ -1,0 +1,43 @@
+model: scripted/offline model
+saved runs/06_harness/declarative/screenshot.png
+== the button went back into the loop; rows now on the page: 2
+saved runs/06_harness/declarative/screenshot_after_click.png
+
+== the same events in the terminal
+you> Give me a report of the last test log
+  [ok] read_file: Sample data for the harness codelabs. This is an invented 
+test log, not a real run.
+  [refused] render_ui: Error: elements.chart.props.kind: 'pie' is not one of
+['bar', 'line']
+Test report
+┌─ Failed tests ─┐
+│ 2              │
+└────────────────┘
+Passed per module
+parser   ######################## 18
+renderer ################ 12
+server   ############ 9
+[ Show failures ]
+  [ok] render_ui: ok: drawn
+agent> Here is the report.
+ui action (catalog)> show_failures {}
+Test report
+┌─ Failed tests ─┐
+│ 2              │
+└────────────────┘
+Passed per module
+parser   ######################## 18
+renderer ################ 12
+server   ############ 9
+[ Show failures ]
+┌──────────┬──────────────────┐
+│ Module   │ Test             │
+├──────────┼──────────────────┤
+│ renderer │ test_empty_table │
+│ renderer │ test_long_label  │
+└──────────┴──────────────────┘
+  [ok] render_ui: ok: drawn
+agent> The two failures are listed below.
+
+== an action the harness does not allow
+  action 'delete_logs' is not allowed from the catalog

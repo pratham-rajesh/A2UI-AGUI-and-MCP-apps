@@ -1,0 +1,15 @@
+model: scripted/offline model
+
+== the web page draws: Failed tests | 2
+saved runs/06_harness/static/screenshot.png
+
+== the same events in the terminal
+you> How many tests failed?
+  [ok] read_file: Sample data for the harness codelabs. This is an invented 
+test log, not a real run.
+  [refused] render_ui: Error: send exactly one MetricCard
+┌─ Failed tests ─┐
+│ 2              │
+└────────────────┘
+  [ok] render_ui: ok: drawn
+agent> Two tests failed, both in the renderer.

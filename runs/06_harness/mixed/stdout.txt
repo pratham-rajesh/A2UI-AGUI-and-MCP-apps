@@ -1,0 +1,21 @@
+model: scripted/offline model
+
+== pick in the generated region -> loop -> redraw
+  card: Inspecting | renderer | -2 failed
+saved runs/06_harness/mixed/screenshot_picked.png
+
+== catalog button -> the same loop
+  card: Inspecting | nothing yet
+
+== the events in the terminal (specs omitted)
+you> Show me where the failures are
+  [ok] read_file: Sample data for the harness codelabs. This is an invented 
+test log, not a real run.
+  [ok] render_ui: ok: drawn
+agent> Pick a module to inspect.
+ui action (frame)> module_pick {'module': 'renderer'}
+  [ok] render_ui: ok: drawn
+agent> renderer has two failing tests.
+ui action (catalog)> reset_pick {}
+  [ok] render_ui: ok: drawn
+agent> Cleared.

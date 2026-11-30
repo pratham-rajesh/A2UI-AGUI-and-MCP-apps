@@ -1,0 +1,9 @@
+Sample data for the harness codelabs. This is an invented test log, not a real run.
+
+module      passed  failed
+parser          18       0
+renderer        12       2
+server           9       0
+
+failed: renderer::test_empty_table
+failed: renderer::test_long_label

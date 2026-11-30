@@ -1,0 +1,23 @@
+model: scripted/offline model
+
+== a click inside the generated page went back into the loop
+saved runs/06_harness/open_ended/screenshot.png
+
+== the probe's own report
+  host DOM: blocked
+  storage: blocked
+  network: blocked
+saved runs/06_harness/open_ended/screenshot_probe.png
+
+== the events (the terminal cannot show HTML)
+you> Let me choose a module
+(HTML page "module picker", 702 characters: open the web page to see it)
+  [ok] render_html: ok: shown in the sandbox
+agent> Pick a module in the page.
+ui action (frame)> pick {'module': 'renderer'}
+agent> renderer has the two failures.
+you> Now show a page that tries to break out
+(HTML page "sandbox probe", 851 characters: open the web page to see it)
+  [ok] render_html: ok: shown in the sandbox
+agent> Shown. Its attempts are listed in the page.
+refused> action 'run_command' is not allowed from the frame
