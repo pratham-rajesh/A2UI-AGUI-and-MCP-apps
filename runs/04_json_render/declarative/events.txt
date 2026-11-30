@@ -1,0 +1,9 @@
+attempt 1: 7 patches in 74 chunks, rejected: elements.sales.props.value: Invalid input: expected string, received undefined
+attempt 2: 7 patches in 76 chunks, accepted
+accepted catalog action show_details
+refused catalog action delete_everything: action delete_everything is not allowed
+
+attempt 1: 7 patches in 74 chunks, rejected: elements.sales.props.value: Invalid input: expected string, received undefined
+attempt 2: 7 patches in 76 chunks, accepted
+action catalog: show_details
+server patches: add /elements/server_details, replace /elements/main/children

@@ -1,0 +1,26 @@
+model: scripted/offline model
+
+== How many cups did we sell this week?
+  page draws: Cups sold this week | 142 | +8%
+saved runs/04_json_render/static/screenshot_1.png
+  same spec in a terminal:
+╭────────────────────────────────────────────────────────────────────╮
+│ Cups sold this week                                                │
+│ 142  (+8%)                                                         │
+╰────────────────────────────────────────────────────────────────────╯
+
+== Show me the days as a chart
+  page draws: Cups sold per day | Mon | Tue | Wed | Thu | Fri
+saved runs/04_json_render/static/screenshot_2.png
+  same spec in a terminal:
+Cups sold per day
+Mon    ############### 24
+Tue    #################### 31
+Wed    ################# 27
+Thu    ############## 22
+Fri    ######################## 38
+
+== server log
+  attempt 1: MetricCard accepted
+  attempt 1: Chart rejected: elements.only.props.kind: Invalid option: expected one of "bar"|"line"
+  attempt 2: Chart accepted

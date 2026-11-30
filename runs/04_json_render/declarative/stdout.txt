@@ -1,0 +1,32 @@
+model: scripted/offline model
+
+== the stream (invalid first, then corrected)
+  attempt 1: 7 patches in 74 chunks, rejected: elements.sales.props.value: Invalid input: expected string, received undefined
+  attempt 2: 7 patches in 76 chunks, accepted
+  snapshots drawn by the page: 12
+saved runs/04_json_render/declarative/screenshot.png
+
+== the same spec in a terminal
+Lemonade this week
+
+╭────────────────────────────────────────────────────────────────────╮
+│ Cups sold                                                          │
+│ 142  (+8%)                                                         │
+╰────────────────────────────────────────────────────────────────────╯
+
+Mon    ############### 24
+Tue    #################### 31
+Wed    ################# 27
+Thu    ############## 22
+Fri    ######################## 38
+
+[ Show details ]
+
+[ Hide details ]
+
+== action round trip
+  table rows now on the page: 3
+saved runs/04_json_render/declarative/screenshot_after_click.png
+
+== an action the server does not know
+  403 action delete_everything is not allowed

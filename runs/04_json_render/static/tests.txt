@@ -1,0 +1,19 @@
+✔ each tool takes its JSON Schema from the Zod props (0.779ms)
+✔ a good call becomes a one-element spec (1.2074ms)
+✔ an unregistered component is rejected with a readable reason (0.1211ms)
+✔ a missing prop is rejected with a readable reason (0.3807ms)
+✔ a wrong type is rejected with a readable reason (0.0901ms)
+✔ an extra prop is rejected with a readable reason (0.1178ms)
+✔ mismatched series is rejected with a readable reason (0.5217ms)
+✔ a component outside this mode is rejected with a readable reason (0.0485ms)
+✔ the correction loop sends the reason back and recovers (0.3944ms)
+✔ it gives up after three attempts (0.1534ms)
+✔ the page draws the picked component and keeps markup as text (1090.8504ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1515.921

@@ -1,0 +1,17 @@
+✔ the JavaScript sandbox constants match the Python ones (57.0316ms)
+✔ the policy comes before anything the model wrote (0.2258ms)
+✔ only the one message shape is read (0.2116ms)
+✔ only an HtmlArtifact of a sane size is accepted (1.7056ms)
+✔ a non-artifact reply is corrected (1.1032ms)
+✔ the server checks the action name and its value (0.1121ms)
+✔ a click inside the frame reaches the server (1095.3411ms)
+✔ the probe is contained and its action refused (377.4578ms)
+✔ the frame cannot leave by navigating itself (2020.7607ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3970.24

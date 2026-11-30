@@ -1,0 +1,18 @@
+model: scripted/offline model
+
+== a click inside the generated page
+  The server recorded your vote for mint (1 so far).
+saved runs/04_json_render/open_ended/screenshot.png
+
+== the probe's own report
+  host DOM: blocked
+  storage: blocked
+  network: blocked
+  page says: action 'delete_everything' is not allowed
+saved runs/04_json_render/open_ended/screenshot_probe.png
+
+== server log
+  attempt 1: accepted
+  accepted frame action pick
+  attempt 1: accepted
+  refused frame action delete_everything: action 'delete_everything' is not allowed

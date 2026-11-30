@@ -1,0 +1,14 @@
+✔ catalog content is drawable before the HTML element has arrived (4.7484ms)
+✔ the page needs exactly one HtmlArtifact and the picked card (0.4509ms)
+✔ a missing region is explained and corrected (1.4729ms)
+✔ each source has its own actions and values are checked (0.3914ms)
+✔ a terminal shows the catalog part and says what it cannot show (27.7483ms)
+✔ a pick changes one card and leaves the frame alone (1156.4971ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2067.5865

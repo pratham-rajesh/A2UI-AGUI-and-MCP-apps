@@ -1,0 +1,32 @@
+model: scripted/offline model
+the mock waits 10 ms per 12-character chunk: the times below are not model latency
+
+== stream and first paint
+  attempt 1: 7 patches, accepted
+  first paint: chunk 15 of 159 (225 ms of 2467 ms)
+
+== pick in the generated frame -> server -> one patch
+  selected price: $3
+  frame was reloaded: false
+saved runs/04_json_render/mixed/screenshot_picked.png
+
+== catalog button -> server -> one patch
+  selected price: none yet
+
+== the same spec in a terminal
+Plan the price of a cup
+
+╭────────────────────────────────────────────────────────────────────╮
+│ Selected price                                                     │
+│ none yet                                                           │
+╰────────────────────────────────────────────────────────────────────╯
+
+Price  Cups sold
+$2     32
+$2.5   24
+$3     14
+
+[ Clear pick ]
+
+(HTML artifact "revenue explorer": needs a browser, not shown in a
+terminal)

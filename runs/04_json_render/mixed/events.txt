@@ -1,0 +1,6 @@
+attempt 1: 7 patches, accepted
+first paint: chunk 15 of 159 (225 ms of 2467 ms)
+action frame: price_pick
+server patches: replace /elements/picked/props/value
+action catalog: reset_pick
+server patches: replace /elements/picked/props/value

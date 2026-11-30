@@ -1,0 +1,30 @@
+✔ the prompt is generated from the catalog (0.5659ms)
+✔ why this codelab checks props itself: catalog.validate lets a wrong prop type through (2.5012ms)
+✔ a patch split across chunks is applied only when its line is complete (0.2709ms)
+✔ a path outside the spec is refused (0.0967ms)
+✔ a prototype path is refused (0.0604ms)
+✔ an operation outside the list is refused (0.0449ms)
+✔ a line that is not a patch is refused (0.0383ms)
+✔ while streaming only the valid part is drawable (1.3369ms)
+✔ an unknown component is rejected (0.1714ms)
+✔ an unknown action is rejected (0.1331ms)
+✔ extra action settings is rejected (0.0927ms)
+✔ a watcher that would act without a press is rejected (0.0878ms)
+✔ a state expression is rejected (0.1126ms)
+✔ a missing child is rejected (0.3854ms)
+✔ a cycle is rejected (0.1452ms)
+✔ the root rule is checked after the catalog rules (0.4702ms)
+✔ the invalid stream is explained to the model and the second attempt succeeds (1.4387ms)
+✔ actions add and remove the table, never twice (0.7396ms)
+✔ the server refuses unknown actions and the wrong source (0.0501ms)
+✔ the same spec renders in a terminal (28.9972ms)
+✔ the endpoints refuse bad requests (80.5651ms)
+✔ buttons in the page round-trip through the server (1122.6385ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2157.3265
